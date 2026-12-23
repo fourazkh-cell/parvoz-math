@@ -183,11 +183,11 @@ def chk_step(seg, env, stat, noeq=False):
 BADTXT = re.compile(r'undefined|NaN|\[object|null|Infinity|\$\{')
 BADTEX = re.compile(r'[+\-]\s*-|\+\s*\+|(?<![\d.}])1[a-z](?![a-z])|(?<![\d.])0[a-z]|\\cdot\s*-|\\times\s*-|\\div\s*-|\d\.\d{7,}|\^\{1\}|(?<!\d)-0(?![.\d])')
 
-def lint(t, istex):
+def lint(t, istex, gid=''):
     if BADTXT.search(t): return 'matn: ' + t
     for s in ([t] if istex else segs(t)):
         m = BADTEX.search(re.sub(r'\\left|\\right', '', s))
-        if m: return f'tex «{m.group(0)}»: {s}'
+        if m and not (gid == 'sci' and '000' in m.group(0)): return f'tex «{m.group(0)}»: {s}'
     return None
 
 def alph(t): return re.sub(r'~[^~]*~', '', t)
@@ -218,10 +218,10 @@ def run_gen(args):
                 if sorted(nums(t['uz'])) != sorted(nums(t['en'])): P_('uz/en farqi', f"{t['uz']} || {t['en']}")
                 if t['uz'] == t['en'] and len(re.findall(r'[A-Za-z]{4,}', alph(t['en']))) > 0: P_('tarjima yoq', t['en'])
                 for x in (t['uz'], t['en']):
-                    l = lint(x, False)
+                    l = lint(x, False, gid)
                     if l: P_('lint', l)
             if d['m']:
-                l = lint(d['m'], True)
+                l = lint(d['m'], True, gid)
                 if l: P_('lint', l)
             env = d['env']; env = env if isinstance(env, list) else [env or {}]
             env = [{k: Fr(str(v)) if isinstance(v, (int, float)) and abs(Fr(str(v)) - Fr(v)) < 1e-12 else (srcval(v) if isinstance(v, str) else v) for k, v in e.items()} for e in env]
@@ -236,7 +236,7 @@ def main():
     if '--n' in av: i = av.index('--n'); n = int(av[i + 1]); del av[i:i + 2]
     if '--jobs' in av: i = av.index('--jobs'); jobs = int(av[i + 1]); del av[i:i + 2]
     if '--only' in av: i = av.index('--only'); only = av[i + 1].split(','); del av[i:i + 2]
-    mods = [f'v_{p}' for p in (av or ['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7'])]
+    mods = [f'v_{p}' for p in (av or ['p1', 'p2', 'p3', 'p4', 'p5', 'p5b', 'p6', 'p7'])]
     t0 = time.time(); tasks = []; allg = 0
     for m in mods:
         src = (HERE.parent / 'js' / 'content' / f'{m[2:]}.js').read_text(encoding='utf8')

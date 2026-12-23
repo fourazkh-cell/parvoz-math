@@ -181,7 +181,8 @@
     }
     if (a.form === 'pow') { /* bitta daraja ko'rinishi: x^n ; manfiy daraja yoki ortiq amal qolmasin */
       const ops = (x) => cnt(x, '^') + cnt(x, '*') + cnt(x, '/') + cnt(x, 'f') + cnt(x, 'neg');
-      if (ops(ast) > ops(want) + (a.slack || 0)) return { ok: false, soft: true, msg: M.pow };
+      const badExp = X.some(ast, (x) => x.t === '^' && (!plainNum(x.b) || (a.pos && X.ev(x.b, {}) < 0)));
+      if (badExp || ops(ast) > ops(want) + (a.slack || 0)) return { ok: false, soft: true, msg: M.pow };
     }
     if (a.form === 'rad') { if (radBad(ast)) return { ok: false, soft: true, msg: M.rad }; }
     return { ok: true };
