@@ -34,13 +34,13 @@ class Q:
 
 def eq_num(x, y): return close(x, y, 1e-9)
 
-def rnd_env(vs, rng, pos=False): return {v: (rng.uniform(0.35, 2.6) if pos or rng.random() < .6 else -rng.uniform(0.35, 2.6)) for v in vs}
+def rnd_env(vs, rng, pos=False, hi=2.6): return {v: (rng.uniform(0.35, hi) if pos or rng.random() < .6 else -rng.uniform(0.35, hi)) for v in vs}
 
 def same(p, q, vs, tries=40, need=5):
     """ikki sympy/TeX ifoda tasodifiy nuqtalarda teng"""
     rng = random.Random(5); good = 0
     for i in range(tries):
-        e = rnd_env(vs, rng, pos=i % 2 == 0)
+        e = rnd_env(vs, rng, pos=i % 2 == 0, hi=(2.6, 2.6, 2.6, 14, 14)[i % 5])
         try: a = p(e)
         except (TexErr, ZeroDivisionError, OverflowError, ValueError): a = None
         try: b = q(e)
@@ -154,7 +154,9 @@ def chk_step(seg, env, stat, noeq=False):
             def test(e):
                 try: u, v = ev(A, e), ev(B, e)
                 except (TexErr, ZeroDivisionError): return None
-                if isinstance(u, Deg) != isinstance(v, Deg) and (isinstance(u, Deg) or isinstance(v, Deg)): u = u.d if isinstance(u, Deg) else u; v = v.d if isinstance(v, Deg) else v
+                if isinstance(u, Deg) != isinstance(v, Deg) and r == '=' and close(float(u), float(v), 1e-7): return True
+                if isinstance(u, Deg) != isinstance(v, Deg) and r == '\\approx': return abs(math.degrees(float(u)) - math.degrees(float(v))) <= 0.5 * 10 ** -dec_of(ps[i + 1][0]) + 1e-9
+                if isinstance(u, Deg) != isinstance(v, Deg): u = u.d if isinstance(u, Deg) else u; v = v.d if isinstance(v, Deg) else v
                 if r == '=': return close(u, v, 1e-7)
                 if r == '\\approx': return abs(float(u) - float(v)) <= 0.5 * 10 ** -dec_of(ps[i + 1][0]) + 1e-9
                 u, v = float(u), float(v)
@@ -169,7 +171,7 @@ def chk_step(seg, env, stat, noeq=False):
                 stat['skip'] += 1; continue
             rng = random.Random(3); goods = []
             for k in range(24):
-                e = rnd_env(vs, rng, pos=k % 2 == 0)
+                e = rnd_env(vs, rng, pos=k % 2 == 0, hi=14 if k % 3 == 2 else 2.6)
                 g = test(e)
                 if g is not None: goods.append(g)
                 if len(goods) >= 6: break

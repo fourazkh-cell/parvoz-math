@@ -140,7 +140,7 @@
     if (pa && pb) { const ks = new Set(Object.keys(pa).concat(Object.keys(pb))); for (const k of ks) { const u = pa[k] || KM.F(0), v = pb[k] || KM.F(0); if (u.n !== v.n || u.d !== v.d) return false; } return true; }
     const r = KM.rng(77); let good = 0;
     for (let i = 0; i < 60 && good < 8; i++) {
-      const env = {}; vars.forEach((v) => { env[v] = (i % 3 === 2 ? -1 : 1) * (0.3 + r.f() * (i % 2 ? 3 : 1.2)); });
+      const env = {}; vars.forEach((v) => { env[v] = (i % 3 === 2 ? -1 : 1) * (0.3 + r.f() * [1.2, 3, 1.2, 14, 3][i % 5]); });
       const u = X.ev(p, env), v = X.ev(q, env);
       if (!isFinite(u) && !isFinite(v)) continue;
       if (!isFinite(u) || !isFinite(v)) { return false; }
