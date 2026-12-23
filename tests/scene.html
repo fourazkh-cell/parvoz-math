@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="../css/base.css"><body style="background:#0b1c2c"><div id="pl" style="display:flex;flex-wrap:wrap;gap:8px"></div><div id="sh"></div><div id="bo" style="display:flex;flex-wrap:wrap"></div><div id="sp" style="position:relative;height:760px"><canvas></canvas></div>
+<script src="../lib/katex/katex.min.js"></script><script src="../js/core/util.js"></script><script src="../js/core/expr.js"></script><script src="../js/core/answer.js"></script>
+<script>['p1','p2','p3','p4','p5','p5b','p6','p7','p8'].forEach(p=>document.write('<script src="../js/content/'+p+'.js"><\/script>'));</script><script src="../js/ui/scene.js"></script>
+<script>KM.lang='uz';const T=performance.now();for(let i=0;i<9;i++)document.getElementById('pl').append(KM.SC.planetEl(i,200));console.log('planets ms',performance.now()-T);
+document.getElementById('sh').innerHTML=[[],['taxi','check'],['taxi','check','fins','dish','win2'],['taxi','check','fins','dish','win2','boost','lamp','solar','nose','neon','flag','crown']].map(p=>KM.SC.ship(p,true)).join('');
+document.getElementById('bo').innerHTML=[1,2,3,4,5,6,7,8].map(n=>'<div style="width:180px">'+KM.SC.bossArt(n)+'</div>').join('');
+window.sp=(n,lit,boss,at)=>{const T=performance.now();const d=document.getElementById('sp');d.innerHTML='<canvas></canvas>';KM.SC.space(d.firstChild,{lit:()=>lit,boss:()=>boss,cur:()=>n,prev:()=>n-1,at:()=>at,parts:()=>['taxi','check','fins']});return performance.now()-T;};sp(3,[1,1,.4,0,0,0,0,0],[1,2],.4);</script>

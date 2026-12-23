@@ -1,0 +1,15 @@
+<!doctype html><html lang="uz"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>gallery</title>
+<link rel="stylesheet" href="../lib/katex/katex.min.css"><link rel="stylesheet" href="../css/base.css"><link rel="stylesheet" href="../css/viz.css">
+<style>body{overflow:auto} #g{display:grid;grid-template-columns:repeat(auto-fill,minmax(460px,1fr));gap:14px;padding:14px;background:var(--bg)} #g>div{background:var(--card);border-radius:12px;padding:14px;min-width:0} #g p{font-size:12px;color:var(--mut);word-break:break-all;margin-bottom:8px}</style>
+<div id="g" class="paper"></div>
+<script src="../lib/katex/katex.min.js"></script><script src="../js/core/util.js"></script><script src="../js/core/expr.js"></script><script src="../js/core/answer.js"></script>
+<script>['p1','p2','p3','p4','p5','p5b','p6','p7','p8'].forEach(p=>document.write('<script src="../js/content/'+p+'.js"><\/script>'));</script>
+<script src="../js/viz/viz.js"></script><script src="../js/viz/viz2.js"></script><script src="../js/ui/inputs.js"></script>
+<script>
+KM.lang='uz';KM.genPlanet=(g)=>{const l=KM.lessons.find(l=>l.g.includes(g));return l?l.planet:1;};
+const g=document.getElementById('g');const add=(t)=>{const d=document.createElement('div');d.innerHTML='<p></p><div></div>';d.firstChild.textContent=t;g.append(d);return d.lastChild;};
+window.showIdeas=(from,to)=>{g.innerHTML='';const a=[];KM.lessons.forEach(l=>(l.idea||[]).forEach((x,i)=>{if(x.v)a.push([l.id+'.'+i,x.v]);}));a.slice(from,to).forEach(([n,v])=>KM.viz(v,add(n+' '+JSON.stringify(v).slice(0,150))));return a.length;};
+window.showK=(re,from,to)=>{g.innerHTML='';const a=[],seen={};KM.lessons.forEach(l=>(l.idea||[]).forEach((x,i)=>{if(x.v&&new RegExp('^('+re+')$').test(x.v.k)){a.push([l.id+'.'+i,x.v]);}}));a.slice(from,to).forEach(([n,v])=>KM.viz(v,add(n+' '+JSON.stringify(v).slice(0,110))));return a.length;};
+window.showGenViz=(from,to)=>{g.innerHTML='';const a=[];Object.keys(KM.gens).forEach(id=>{for(let lv=1;lv<=3;lv++){const q=KM.make(id,5+lv,lv);if(q.v){a.push([id+lv,q.v]);}}});a.slice(from,to).forEach(([n,v])=>KM.viz(v,add(n+' '+JSON.stringify(v).slice(0,150))));return a.length;};
+window.showInputs=()=>{g.innerHTML='';const seen={};Object.keys(KM.gens).forEach(id=>{const q=KM.make(id,3,2);const k=q.a.t+(q.a.pair?'p':'')+(q.a.any?'a':'')+(q.a.pre?'e':'')+(q.a.pct?'c':'')+(q.a.deg?'d':'')+(q.a.unit?'u':'')+(q.a.sep?'s':'')+(q.a.wide?'w':'')+(q.a.parts&&q.a.parts[0].nm?'n':'');if(seen[k])return;seen[k]=1;const h=add(id+' '+k+' '+(q.m||q.q.en));const v=KM.solve(q);KM.input(q,h,{val:q.a.t==='shade'?{set:[0]}:v,change(){},submit(){}});});return Object.keys(seen).length;};
+</script></html>

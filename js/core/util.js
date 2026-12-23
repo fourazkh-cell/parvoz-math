@@ -147,7 +147,7 @@
   };
   KM.t = (o) => (o == null ? '' : typeof o === 'object' ? (o[KM.lang] !== undefined ? o[KM.lang] : o.en) : String(o));
   /* faqat matn (atributlar uchun) */
-  KM.tt = (o) => KM.typo(KM.t(o), KM.lang).replace(/~/g, '').replace(/\*\*/g, '');
+  KM.tt = (o) => KM.typo(KM.t(o), KM.lang).replace(/~/g, '').replace(/\*\*/g, '').replace(/\^2/g, '²');
 
   /* ---------- DOM ---------- */
   KM.el = (html) => { const d = document.createElement('div'); d.innerHTML = html.trim(); return d.firstElementChild; };
