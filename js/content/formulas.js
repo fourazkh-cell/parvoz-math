@@ -9,7 +9,7 @@
     ['a10', L("Kasrlarni bo'lish", 'Dividing fractions'), T`\frac{a}{b} \div \frac{c}{d} = \frac{a}{b} \cdot \frac{d}{c}`, L("Ikkinchi kasrni ag'darib, ko'paytir.", 'Flip the second fraction and multiply.')],
     ['a14', L('Foiz', 'Percent'), T`p\% = \frac{p}{100}`, L('Foiz: yuzdan bir ulush.', 'Percent means "out of 100".')],
     ['a15', L("Foiz o'zgarishi", 'Percent change'), T`\frac{\text{new} - \text{old}}{\text{old}} \cdot 100\%`, L("new: yangi qiymat, old: eski qiymat. Har doim eskisiga bo'linadi.", 'Always divide by the old value.')],
-    ['a17', L('Proporsiya', 'Proportion'), T`\frac{a}{b} = \frac{c}{d} \iff ad = bc`, L("Krest qilib ko'paytirish.", 'Cross-multiply.')],
+    ['a17', L('Proporsiya', 'Proportion'), T`\frac{a}{b} = \frac{c}{d} \iff ad = bc`, L("Ko'ndalang ko'paytirish.", 'Cross-multiply.')],
     ['b2', L('Modul', 'Absolute value'), T`|a| = \begin{cases} a, & a \ge 0 \\ -a, & a < 0 \end{cases}`, L('Noldan masofa, hech qachon manfiy emas.', 'Distance from zero, never negative.')],
     ['b4', L('Ishoralar qoidasi', 'Sign rules'), T`(-a)(-b) = ab, \quad (-a)b = -ab`, L("Bir xil ishora: musbat. Har xil ishora: manfiy.", 'Same signs: positive. Different signs: negative.')],
     ['b9', L('Taqsimot qonuni', 'Distributive property'), T`a(b + c) = ab + ac`, L('Qavs oldidagi son har bir hadga ko\'payadi.', 'The outside number multiplies every term.')],

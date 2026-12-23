@@ -43,7 +43,7 @@
     switch (a.t) {
       case 'num': return `~${a.tex}${a.suf || ''}~` + (a.unit ? ' ' + KM.t(a.unit) : '');
       case 'expr': return `~${a.pre || ''}${a.tex}~`;
-      case 'multi': return a.parts.map((p) => `~${p.lab ? p.lab + ' = ' : ''}${p.tex}~`).join(', ');
+      case 'multi': { const T = (p) => p.tex + (p.suf || ''); if (a.sep && a.parts.length === 2) return `~${T(a.parts[0])} ${a.sep} ${T(a.parts[1])}~`; return a.parts.map((p) => (p.nm ? `${KM.t(p.nm)}: ~${T(p)}~` : `~${p.lab ? p.lab + ' = ' : ''}${T(p)}~`)).join(', '); }
       case 'choice': return KM.t(a.opts[a.i]);
       case 'ineq': return `~${a.x} ${S[a.sym]} ${a.tex}~`;
       case 'pt': return `~(${a.x}, ${a.y})~`;
