@@ -9,6 +9,7 @@ Belgilar: [x] tayyor va tekshirilgan, [~] boshlangan, [ ] qolgan. Davom ettirish
 - [x] Jonli rasmlar (js/viz), dars sahifasi, boss, daraja testi, imtihon, takrorlash, xatolar daftari
 - [x] Xarita, statistika, reja, kemam, kartalar, so'zlar, tezkor hisob, grafik, formulalar
 - [x] Brauzer sinovi: tests/e2e.py (kompyuter va telefon)
-- [~] Hamma matnni yangi ko'z bilan qayta o'qish
-- [ ] Yakuniy to'liq tekshiruv (har generator 1000+), README
+- [x] Hamma matn yangi ko'z bilan qayta o'qildi; ikki til to'liqligi: tests/lang.py
+- [x] Yakuniy to'liq tekshiruv: 260 generator x 1050 misol, 0 xato; README
+- [x] Klaviatura, tinch rejim, tezlik: tests/extra.py
 - [ ] GitHub Pages havolasida sinov

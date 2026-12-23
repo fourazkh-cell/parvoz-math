@@ -33,6 +33,7 @@ Python 3, `sympy`, `mpmath`, `playwright` va o'rnatilgan Google Chrome kerak.
     python tests/verify.py p1 p2 p3 p4 p5 p5b p6 p7 --n 350   # har generatordan 1050 misol, javob mustaqil hisoblanadi
     python tests/pictures.py 350                              # rasmdagi sonlar savol va javobga mosmi
     python tests/lang.py                                      # ikki tildagi matn to'liqmi
+    python tests/extra.py                                     # klaviatura, tinch rejim, tezlik
     python tests/e2e.py start lesson boss backup exam tools phone   # haqiqiy brauzerda sinov
 
 Fayllar tuzilishi: [docs/REJA.md](docs/REJA.md). Holat: [PROGRESS.md](PROGRESS.md).
