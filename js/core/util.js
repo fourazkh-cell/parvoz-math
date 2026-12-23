@@ -123,7 +123,7 @@
     const uz = KM.lang === 'uz';
     const key = (display ? 'D' : 'I') + (uz ? 'u' : 'e') + src;
     if (cache.has(key)) return cache.get(key);
-    let html;
+    let html; src = src.replace(/^(cm|m|km)(?=\^\{?[23]\}?(\\text\{[^}]*\})?$)/, '\\mathrm{$1}'); /* o'lchov birligi tik yoziladi */
     try { html = window.katex.renderToString(seps(src, uz, true), { displayMode: !!display, throwOnError: true, strict: false }); }
     catch (e) { console.error('TeX', src, e.message); html = `<code class="texerr">${esc(src)}</code>`; }
     if (cache.size > 3000) cache.clear();
@@ -148,7 +148,7 @@
     const a = quo(String(s)).split('~');
     for (let i = 1; i < a.length - 1; i += 2) { const m = /^[.,:;!?)”]+/.exec(a[i + 1]); if (m) { a[i] += `\\text{${m[0]}}`; a[i + 1] = a[i + 1].slice(m[0].length); } }
     const short = (p) => p.replace(/\\[a-z]+/gi, 'x').replace(/[{}\s]/g, '').length <= 17; /* qisqa formula ikki qatorga bo'linmasin */
-    return a.map((p, i) => (i % 2 ? (short(p) ? `<span class="nw">${KM.tex(p)}</span>` : KM.tex(p)) : plain(p, lang))).join('');
+    return a.map((p, i) => (i % 2 ? (short(p) ? `<span class="nw">${KM.tex(p)}</span>` : KM.tex(p)) : plain(p, lang))).join('').replace(/(^|\s)([(“])(<span class="nw">)/g, '$1$3$2');
   };
   KM.t = (o) => (o == null ? '' : typeof o === 'object' ? (o[KM.lang] !== undefined ? o[KM.lang] : o.en) : String(o));
   /* faqat matn (atributlar uchun) */

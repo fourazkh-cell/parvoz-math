@@ -44,3 +44,4 @@ table.tt { border-collapse: separate; border-spacing: 5px; text-align: center; }
 .ans .viz { width: 100%; } .cells { display: flex; width: min(520px, 100%); border: 2.5px solid var(--fg); border-radius: 6px; overflow: hidden; } .cells button { flex: 1; height: 74px; border: 0; border-right: 1.5px solid var(--line); background: var(--off); padding: 0; min-width: 0; } .cells button:last-child { border: 0; } .cells button[aria-pressed='true'] { background: var(--v1); }
 @media (max-width: 560px) { .pvb { width: 72px; } .pvc { min-width: 70px; padding: 8px 5px; } .bits button { padding: 7px 2px; } .bits b { font-size: 17px; } .bits i { width: 20px; height: 20px; } .fld input { height: 54px; } .opts button { min-height: 56px; font-size: 17px; } .vcap { font-size: 16.5px; } .viz text { font-size: 17px; } .viz text.tick { font-size: 14px; } .viz text.sm { font-size: 14px; } }
 .viz { grid-template-columns: minmax(0, 1fr); }
+.viz .plate { fill: var(--card); }
