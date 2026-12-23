@@ -35,10 +35,10 @@
     };
     const btns = () => {
       N.innerHTML = ''; const add = (h, fn, c) => { const b = U.el(`<button type="button" class="btn ${c}">${h}</button>`); b.onclick = fn; N.append(b); return b; };
-      if (st.ph === 'ask') { if (mode === 'learn' && !st.hint) add(ic('bulb') + T('Maslahat', 'Hint') + '<kbd>H</kbd>', hint, 'line'); if (mode === 'learn' && (st.n || st.hint)) add(T("Yechimni ko'rsat", 'Show the solution'), giveUp, 'line'); if (o.skip) add(o.skip[0], o.skip[1], 'line'); if (!(quick && q.a.t === 'choice')) add((mode === 'exam' ? o.next || T('Keyingisi', 'Next') : T('Tekshirish', 'Check')) + '<kbd>Enter</kbd>', submit, 'pri'); }
+      if (st.ph === 'ask') { if (mode === 'learn' && !st.hint && !(st.n && !st.msg)) add(ic('bulb') + T('Maslahat', 'Hint') + '<kbd>H</kbd>', hint, 'line'); if (mode === 'learn' && (st.n || st.hint)) add(T("Yechimni ko'rsat", 'Show the solution'), giveUp, 'line'); if (o.skip) add(o.skip[0], o.skip[1], 'line'); if (!(quick && q.a.t === 'choice')) add((mode === 'exam' ? o.next || T('Keyingisi', 'Next') : T('Tekshirish', 'Check')) + '<kbd>Enter</kbd>', submit, 'pri'); }
       else if (!quick) { const b = add((o.next || T('Davom etish', 'Continue')) + '<kbd>Enter</kbd>', fin, 'pri go'); if (!KM.coarse()) b.focus({ preventScroll: true }); }
     };
-    const hint = () => { if (st.ph !== 'ask' || mode !== 'learn' || st.hint) return; st.hint = 1; st.soft = null; KM.au('hint'); KM.save(); fb(); };
+    const hint = () => { if (st.ph !== 'ask' || mode !== 'learn' || st.hint || (st.n && !st.msg)) return; st.hint = 1; st.soft = null; KM.au('hint'); KM.save(); fb(); };
     const giveUp = () => { if (st.bad === undefined) st.bad = null; st.ph = 'sol'; end(); };
     let done = false; const res = () => ({ ok: st.ph === 'ok', first: st.ph === 'ok' && !st.n && !st.hint, hint: !!st.hint, n: st.n, ms: st.ms || 0, bad: st.bad, inp: st.inp });
     const fin = () => { if (done) return; done = true; o.done(res(), q); };
@@ -51,6 +51,6 @@
       if (once || st.n >= 2 || opts - st.n < 2) { st.ph = 'sol'; if (q.a.t === 'choice') st.inp = v; end(); } else { KM.save(); fb(); root.classList.remove('shake'); void root.offsetWidth; root.classList.add('shake'); if (inp.typed) inp.focus(); }
     };
     fb(); if (!show && inp.typed && !KM.coarse()) setTimeout(() => { if (root.isConnected && !U.open) inp.focus(); }, 30);
-    return { q, inp, root, key(e) { const typing = e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA'; if (e.key === 'Enter') { if (e.target.tagName === 'BUTTON' || e.target.tagName === 'A' || e.target.tagName === 'SUMMARY') return false; e.preventDefault(); if (st.ph === 'ask') submit(); else fin(); return true; } if (typing) return false; if (inp.key && st.ph === 'ask' && inp.key(e)) return true; if ((e.key === 'h' || e.key === 'H') && st.ph === 'ask') { hint(); return true; } return false; }, submit, fin };
+    return KM.card = { q, inp, root, key(e) { const typing = e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA'; if (e.key === 'Enter') { if (e.target.tagName === 'BUTTON' || e.target.tagName === 'A' || e.target.tagName === 'SUMMARY') return false; e.preventDefault(); if (st.ph === 'ask') submit(); else fin(); return true; } if (typing) return false; if (inp.key && st.ph === 'ask' && inp.key(e)) return true; if ((e.key === 'h' || e.key === 'H') && st.ph === 'ask') { hint(); return true; } return false; }, submit, fin };
   };
 })();

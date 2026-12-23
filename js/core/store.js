@@ -11,14 +11,14 @@
   /* keyingi versiyalar uchun: MIG[1] — 1-versiyadan 2-versiyaga va hokazo */
   const MIG = {};
   const migrate = (o) => { let v = o.v || 1; while (v < VER) { if (MIG[v]) o = MIG[v](o); v++; } o.v = Math.max(VER, o.v || VER); return fill(o, defaults()); };
-  const valid = (o) => !!o && typeof o === 'object' && !Array.isArray(o) && typeof o.les === 'object' && typeof o.set === 'object';
+  const isO = (x) => !!x && typeof x === 'object' && !Array.isArray(x); const valid = (o) => isO(o) && isO(o.les) && (o.set === undefined || isO(o.set));
   KM.canSave = true;
   const read = (k) => { try { const t = localStorage.getItem(k); if (!t) return null; const o = JSON.parse(t); return valid(o) ? o : null; } catch (e) { return null; } };
   let timer = null;
   KM.saveNow = () => { clearTimeout(timer); timer = null; KM.S.at = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(KM.S)); KM.canSave = true; } catch (e) { KM.canSave = false; if (KM.onSaveFail) KM.onSaveFail(); } };
   KM.save = () => { if (!timer) timer = setTimeout(KM.saveNow, 250); };
   KM.load = () => {
-    const a = read(KEY), b = read(BAK); KM.S = migrate(a || b || defaults());
+    const a = read(KEY), b = read(BAK); if (!a) { try { const raw = localStorage.getItem(KEY); if (raw) localStorage.setItem(KEY + '.broken', raw); } catch (e) { /* */ } } KM.S = migrate(a || b || defaults());
     /* kuniga bir marta ichki nusxa: asosiy yozuv buzilsa, shundan tiklanadi */
     if (a) { try { const day = new Date().toDateString(); if (localStorage.getItem(BAK + '.day') !== day) { localStorage.setItem(BAK, JSON.stringify(a)); localStorage.setItem(BAK + '.day', day); } } catch (e) { /* joy yo'q */ } }
     KM.lang = KM.S.set.lang === 'en' ? 'en' : 'uz'; try { localStorage.setItem('parvoz.test', '1'); localStorage.removeItem('parvoz.test'); } catch (e) { KM.canSave = false; }

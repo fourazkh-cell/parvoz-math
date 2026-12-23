@@ -92,7 +92,7 @@
       const x = P.les(l.id), n = s.res.filter(Boolean).length, first = !x.done; const cb = P.cards(), lb = P.level(); x.done = x.done || Date.now(); x.best = Math.max(x.best || 0, n); x.at = Date.now(); delete S.run[l.id]; if (first) { KM.today().les++; P.enroll(l, 0); P.fuel(60); } else P.fuel(15); const nc = P.cards().filter((c) => !cb.includes(c)); S.fin = { id: l.id, n, first, cards: nc, lv: P.level() > lb ? P.level() : 0, f: first ? 60 : 15 }; S.last = null; KM.saveNow(); KM.au('win'); location.replace('#/fin');
     };
     const page = { bare: 1, title: l.t, mount() { V[g.t](); }, key(e) { if (e.key === 'Escape') { U.go('p/' + l.planet); return; } if (card && card.key(e)) return; if (e.key === 'Enter' && e.target.tagName !== 'BUTTON' && e.target.tagName !== 'A' && e.target.tagName !== 'SUMMARY') { const b = KM.$('.lmain .go', host); if (b) { e.preventDefault(); b.click(); } } } };
-    if (g.t === 'prac' && r.ret && s.ok >= (s.need || 4) && s.again) { /* qayta mashqdan keyin to'g'ridan-to'g'ri sinovga */ r.ret = 0; r.s = { beg: 1 }; r.k = st.findIndex((x) => x.t === 'check'); KM.save(); return Object.assign(page, { mount() { U.render(); } }); }
+    if (g.t === 'prac' && r.ret && s.ok >= (s.need || 4) && s.again) { /* qayta mashqdan keyin to'g'ridan-to'g'ri sinovga */ r.ret = 0; r.s = {}; r.k = st.findIndex((x) => x.t === 'check'); KM.save(); return Object.assign(page, { mount() { U.render(); } }); }
     return page;
   });
   void typed;

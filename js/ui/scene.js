@@ -111,7 +111,7 @@ ${h('crown') ? '<g fill="#6fe3c1" stroke="#17242f" stroke-width="2" stroke-linej
     const draw = (now) => {
       const t = (now - t0) / 1000, still = KM.reduced(); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.drawImage(bg, 0, 0, W, H); sx += (mx - sx) * 0.05; sy += (my - sy) * 0.05;
       for (const s of stars) { g.globalAlpha = still ? 0.8 : 0.35 + 0.6 * Math.abs(Math.sin(t * s[4] * 0.6 + s[3])); g.fillStyle = s[5]; g.beginPath(); g.arc(s[0] - sx * 6, s[1] - sy * 4, s[2], 0, TAU); g.fill(); } g.globalAlpha = 1;
-      const nar = W < 760, n = o.cur(); const R = nar ? Math.min(W * 0.27, H * 0.16) : Math.min(W * 0.165, H * 0.25), px = (nar ? W * 0.8 : W * 0.78) - sx * 16, py = (nar ? H * 0.17 : H * 0.35) - sy * 10; const col = KM.planets[n - 1].color;
+      const nar = W < 760, n = o.cur(); const R = nar ? Math.min(W * 0.27, H * 0.16) : Math.min(W * 0.165, H * 0.25), px = (nar ? W * 0.96 : W * 0.78) - sx * 16, py = (nar ? H * 0.12 : H * 0.35) - sy * 10; const col = KM.planets[n - 1].color;
       /* yo'l: o'tilgan sayyoradan hozirgisiga */
       const ax = nar ? W * 0.1 : W * 0.5, ay = nar ? H * 0.3 : H * 0.62; const q1 = [nar ? W * 0.42 : W * 0.6, nar ? H * 0.36 : H * 0.62]; g.strokeStyle = col; g.lineWidth = 3.2; g.lineCap = 'round'; g.setLineDash([1, 11]); g.beginPath(); g.moveTo(ax, ay); g.quadraticCurveTo(q1[0], q1[1], px, py); g.globalAlpha = 0.85; g.stroke(); g.setLineDash([]); g.globalAlpha = 1;
       const pr = o.prev(), r2 = R * 0.2; g.drawImage(SC.planet(pr, 120), ax - r2, ay - r2, r2 * 2, r2 * 2);

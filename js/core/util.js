@@ -130,11 +130,12 @@
     cache.set(key, html);
     return html;
   };
-  /* o'zbekcha tutuq belgilari: o' g' -> oʻ gʻ, qolgan ' -> ʼ ; inglizcha ' -> ’ */
+  /* o'zbekcha belgilar: o' g' -> o‘ g‘, tutuq belgisi -> ’ (Archivo shriftida shular eng toza ko'rinadi) */
+  const quo = (s) => s.replace(/"([^"]*)"/g, '“$1”').replace(/«/g, '“').replace(/»/g, '”');
   KM.typo = (s, lang) => {
-    if (lang === 'uz') s = s.replace(/([oOgG])['`’‘ʻ]/g, '$1ʻ').replace(/(\p{L})'(?=\p{L})/gu, '$1ʼ').replace(/(\p{L})'/gu, '$1ʼ');
-    else s = s.replace(/(\p{L})'(?=\p{L})/gu, '$1’').replace(/(\p{L})'/gu, '$1’').replace(/so’m/g, 'soʻm');
-    return s.replace(/"([^"]*)"/g, lang === 'uz' ? '“$1”' : '“$1”');
+    if (lang === 'uz') s = s.replace(/([oOgG])['`’‘ʻ]/g, '$1‘').replace(/(\p{L})'/gu, '$1’');
+    else s = s.replace(/(\p{L})'(?=\p{L})/gu, '$1’').replace(/(\p{L})'/gu, '$1’').replace(/so’m/g, 'so‘m');
+    return quo(s);
   };
   const plain = (s, lang) => {
     s = seps(KM.typo(s, lang), lang === 'uz', false).replace(/(^|[\s(=:])-(?=\d)/g, '$1−');
@@ -143,7 +144,11 @@
   KM.fmt = (s) => {
     s = KM.t(s); if (s == null) return '';
     const lang = KM.lang;
-    return String(s).split('~').map((p, i) => (i % 2 ? KM.tex(p) : plain(p, lang))).join('');
+    /* formuladan keyingi tinish belgisi yangi qatorga yolg'iz tushib qolmasin: uni formulaning ichiga qo'shamiz */
+    const a = quo(String(s)).split('~');
+    for (let i = 1; i < a.length - 1; i += 2) { const m = /^[.,:;!?)”]+/.exec(a[i + 1]); if (m) { a[i] += `\\text{${m[0]}}`; a[i + 1] = a[i + 1].slice(m[0].length); } }
+    const short = (p) => p.replace(/\\[a-z]+/gi, 'x').replace(/[{}\s]/g, '').length <= 17; /* qisqa formula ikki qatorga bo'linmasin */
+    return a.map((p, i) => (i % 2 ? (short(p) ? `<span class="nw">${KM.tex(p)}</span>` : KM.tex(p)) : plain(p, lang))).join('');
   };
   KM.t = (o) => (o == null ? '' : typeof o === 'object' ? (o[KM.lang] !== undefined ? o[KM.lang] : o.en) : String(o));
   /* faqat matn (atributlar uchun) */

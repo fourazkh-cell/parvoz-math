@@ -86,7 +86,7 @@
       if (jump) jump.forEach((j) => { g += arc(j[0], j[1], j[2], true); });
       if (s.jump2) s.jump2.forEach((j) => { g += arc(j[0], j[1], j[2], false, 'two'); });
       if (jump) g += circ(X(jump[0][0]), y, 6, 'dot2');
-      (s.pts || []).forEach((p) => { g += circ(X(p[0]), y, 7, 'dot') + tx(X(p[0]), y - 16, m(p[1]), 't b'); });
+      let lx = -99, up = 0; (s.pts || []).slice().sort((p, q) => p[0] - q[0]).forEach((p) => { const px = X(p[0]); up = px - lx < 38 && !up ? 17 : 0; lx = px; g += circ(px, y, 7, 'dot') + (p[1] === '' ? '' : tx(px, y - 16 - up, m(p[1]), 't b')); });
       if (s.abs && v) g += line(X(0), y, X(v), y, 'seg') + tx((X(0) + X(v)) / 2, y - 14, Math.abs(v), 't b big');
       if (v !== undefined && !ray) g += circ(X(v), y, 16, 'halo') + circ(X(v), y, 10, 'dot grab') + (s.abs ? '' : tx(X(v), y - 22, m(dp ? v.toFixed(dp) : v), 't b big'));
       if (s.raydrag) g += circ(X(ray[0]), y, 16, 'halo');

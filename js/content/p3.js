@@ -137,7 +137,7 @@
   lesson('c6', { t: L("Qo'sh tengsizlik va modulli tenglama", 'Compound inequalities and absolute value'), why: L("\"Harorat ~18~ va ~24~ orasida\" yoki \"xato ~\\pm 2~ dan oshmasin\": ikki tomonlama chegara.", '"Between ~18~ and ~24~ degrees" or "an error of at most ~\\pm 2~": limits on both sides.'),
     terms: [['compound inequality', "qo'sh tengsizlik", '~1 < x < 5~', '~1 < x < 5~'], ['absolute value equation', 'modulli tenglama', '~|x - 2| = 3~', '~|x - 2| = 3~']],
     idea: [
-      { x: L("~|x| = 4~: noldan ~4~ birlik uzoqdagi sonlar **ikkita**: ~4~ va ~-4~.", '~|x| = 4~: there are **two** numbers ~4~ units from zero, ~4~ and ~-4~.'), v: { k: 'nl', min: -8, max: 8, step: 1, pts: [[-4, '-4'], [4, '4']], jump: [[0, 4, '4'], [0, -4, '4']] }, q: ['abs_eq', 1] },
+      { x: L("~|x| = 4~: noldan ~4~ birlik uzoqdagi sonlar **ikkita**: ~4~ va ~-4~.", '~|x| = 4~: there are **two** numbers ~4~ units from zero, ~4~ and ~-4~.'), v: { k: 'nl', min: -8, max: 8, step: 1, pts: [[-4, ''], [4, '']], jump: [[0, 4, '4'], [0, -4, '4']] }, q: ['abs_eq', 1] },
       { x: L("~|x| < 4~: noldan ~4~ dan yaqinroq hamma sonlar, ya'ni ~-4 < x < 4~.", '~|x| < 4~: every number closer to zero than ~4~, so ~-4 < x < 4~.'), v: { k: 'nl', min: -8, max: 8, step: 1, seg: [-4, 4, '<', '<'] }, q: ['abs_ineq', 1] },
       { x: L("~3 < x + 1 < 8~ da ~1~ ni **uchala** qismdan ayiramiz: ~2 < x < 7~.", 'In ~3 < x + 1 < 8~ subtract ~1~ from **all three** parts: ~2 < x < 7~.'), v: { k: 'steps', m: ['3 < x + 1 < 8', '2 < x < 7'] }, q: ['ineq_double', 1] }],
     ex: [['abs_eq', 3], ['ineq_double', 2]], g: ['ineq_double', 'abs_eq', 'abs_ineq'] });
