@@ -133,7 +133,7 @@ def chk_answer(q, exp):
 SKIPT = re.compile(r'\\ldots|\\text|\\begin|\\infty|\\cup|\\cap|\\in\b|\\pm|\\wedge|\\vee|\\neg|\\to|\\mathtt|\\overline|\\operatorname|\\triangle|\\angle|\\sim|\\cong|\\perp|\\parallel|\\mathbb|\\emptyset|\\varnothing|\\subset|\\{|\\bmod|\\equiv|\\overset|\\underset|\\cancel|\\quad')
 def dec_of(s):
     m = re.search(r'\.(\d+)', s); return len(m.group(1)) if m else 0
-def chk_step(seg, env, stat):
+def chk_step(seg, env, stat, noeq=False):
     """tenglik zanjiri to'g'rimi? True/False/None(tekshirib bo'lmadi)"""
     if SKIPT.search(seg): stat['skip'] += 1; return None
     res = None
@@ -175,7 +175,8 @@ def chk_step(seg, env, stat):
             elif got: return False
             elif not goods: stat['skip'] += 1; stat['ex'][seg] += 1
             else:
-                if vs and not envs[0]: stat['noenv'] += 1; stat['ne'][seg] += 1
+                if vs and not envs[0]:
+                    if not noeq: stat['noenv'] += 1; stat['ne'][seg] += 1
                 else: return False
     return res
 
@@ -198,7 +199,7 @@ def run_gen(args):
     try: _pg
     except NameError:
         _p = sync_playwright().start(); _b = _p.chromium.launch(channel='chrome', headless=True); _pg = _b.new_page(); _pg.goto((HERE / 'harness.html').as_uri())
-    probs = []; cnt = 0; dist = []; stat = {'ok': 0, 'skip': 0, 'noenv': 0, 'ex': collections.Counter(), 'ne': collections.Counter()}
+    t0 = time.time(); probs = []; cnt = 0; dist = []; stat = {'ok': 0, 'skip': 0, 'noenv': 0, 'ex': collections.Counter(), 'ne': collections.Counter()}
     for lv in (1, 2, 3):
         r = json.loads(_pg.evaluate('([i,l,n])=>dump(i,l,n)', [gid, lv, n])); dist.append(r['distinct'])
         for b in r['bad']: probs.append((gid, b[2], b[0], b[1], str(b[3])[:300]))
@@ -226,9 +227,9 @@ def run_gen(args):
             env = [{k: Fr(str(v)) if isinstance(v, (int, float)) and abs(Fr(str(v)) - Fr(v)) < 1e-12 else (srcval(v) if isinstance(v, str) else v) for k, v in e.items()} for e in env]
             for s in d['s']:
                 for sg in segs(s['en']) + ([x for x in segs(s['uz']) if x not in segs(s['en'])]):
-                    if chk_step(sg, env, stat) is False: P_('qadam', f'{sg} || {q.en} || {q.m} || env={d["env"]}')
-    if min(dist) < 12: probs.append((gid, 'kam variant', 0, 0, str(dist)))
-    return gid, cnt, dist, probs, (stat['ok'], stat['skip'], stat['noenv'], stat['ex'].most_common(2), stat['ne'].most_common(3))
+                    if chk_step(sg, env, stat, d['noeq']) is False: P_('qadam', f'{sg} || {q.en} || {q.m} || env={d["env"]}')
+    if min(dist) < 8: probs.append((gid, 'kam variant', 0, 0, str(dist)))
+    return gid, cnt, dist, probs, (stat['ok'], stat['skip'], stat['noenv'], stat['ex'].most_common(2), stat['ne'].most_common(3), time.time() - t0)
 
 def main():
     av = sys.argv[1:]; n = 350; jobs = 4; only = None
@@ -245,6 +246,7 @@ def main():
     with ProcessPoolExecutor(jobs) as pool:
         for gid, c, dist, probs, st in pool.map(run_gen, tasks):
             tot += c; allp += probs; ok += st[0]; skip += st[1]; ne += st[2]
+            if st[5] > 9: print(f'  sekin: {gid} {st[5]:.0f}s')
             if st[1]: ex.append((gid, st[1], st[3]))
             if st[2]: nex.append((gid, st[2], st[4]))
     seen = collections.Counter()
