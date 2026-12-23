@@ -177,6 +177,7 @@ def ev(a, env=None, funcs=None):
         x, n = ev(a[1], env, funcs), ev(a[2], env, funcs)
         if isinstance(x, sp.Basic): return sp.root(x, int(n))
         if float(x) < 0 and int(n) % 2 == 0: raise TexErr('neg sqrt')
+        if isinstance(x, float) and x < 0: return -_pow(-x, Fr(1, int(n)))
         return _pow(x, Fr(1, int(n)))
     if t == 'abs': return abs(ev(a[1], env, funcs))
     if t == 'deg':

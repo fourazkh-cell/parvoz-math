@@ -117,7 +117,7 @@
       if (!hit && a.pct && ast.t === 'pct' && near(v * 100, a.v)) hit = true;
       if (!hit && a.deg && ast.t === 'deg' && near((v * 180) / Math.PI, a.v)) hit = true;
       if (hit) {
-        const irr = /sqrt|pi|cbrt/.test(a.src);
+        const irr = /sqrt|pi|cbrt|ln|log/.test(a.src);
         if (!irr && !a.raw && !plainNum(ast)) return { ok: false, soft: true, msg: M.calc };
         if (a.simp && !fracState(ast)) return { ok: false, soft: true, msg: M.simp };
         if (/sqrt|cbrt/.test(a.src)) {
@@ -126,7 +126,7 @@
         }
         return { ok: true };
       }
-      const irr = /sqrt|pi|cbrt/.test(a.src) || (a.exact && !near(v, a.v));
+      const irr = /sqrt|pi|cbrt|ln|log/.test(a.src) || (a.exact && !near(v, a.v));
       if (tol === undefined && irr && Math.abs(v - a.v) < 0.006 * Math.max(1, Math.abs(a.v))) best = { ok: false, soft: true, msg: M.exact, v };
       else if (!best || best.v === undefined) best = { ok: false, v };
     }

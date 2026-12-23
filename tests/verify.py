@@ -56,6 +56,8 @@ _lam = {}
 def lam(expr):
     k = sp.srepr(expr) if not isinstance(expr, str) else expr
     if k in _lam: return _lam[k]
+    if isinstance(expr, str) and 'cbrt' in expr:
+        c = compile(expr.replace('^', '**'), 's', 'eval'); g3 = lambda env: float(eval(c, {'cbrt': lambda t: math.copysign(abs(t) ** (1 / 3), t)}, env)); _lam[k] = g3; return g3
     e = ascii_ev(expr) if isinstance(expr, str) else sp.sympify(expr)
     vs = sorted(e.free_symbols, key=str); f = sp.lambdify(vs, e, 'math') if vs else None; c = None if vs else complex(e.evalf()).real
     def g(env):
