@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8"><title>harness</title>
+<script src="../lib/katex/katex.min.js"></script>
+<script src="../js/core/util.js"></script><script src="../js/core/expr.js"></script><script src="../js/core/answer.js"></script>
+<script>['p1','p2','p3','p4','p5','p6','p7','p8'].forEach(p=>document.write('<script src="../js/content/'+p+'.js"><\/script>'));</script>
+<script>
+window.dump=(id,lv,n)=>{const out=[],bad=[];const keys=new Set();
+ for(let i=0;i<n;i++){const seed=(KM.hash(id+lv)+i*7919)%2147483647;let q;
+  try{q=KM.make(id,seed,lv);}catch(e){bad.push([lv,seed,'throw',String(e)]);continue;}
+  keys.add(KM.qkey(q));
+  try{
+   const r=KM.check(q,KM.solve(q)); if(!r.ok) bad.push([lv,seed,'self-check',JSON.stringify([KM.solve(q),q.a,r.msg&&r.msg.en])]);
+   if(q.a.t==='choice'){q.a.opts.forEach((o,k)=>{if(k!==q.a.i&&KM.check(q,k).ok)bad.push([lv,seed,'two-right','']);});
+     const T=q.a.opts.map(o=>KM.t(o));if(new Set(T).size!==T.length)bad.push([lv,seed,'dup-option',T.join('|')]);if(T.length<2)bad.push([lv,seed,'few-options',T.join('|')]);}
+   (q.e||[]).forEach(e=>{ if(!e||e.length<2||!e[1]||!e[1].uz||!e[1].en) bad.push([lv,seed,'err-shape',JSON.stringify(e)]);});
+   if(!q.h||!q.h.uz||!q.h.en)bad.push([lv,seed,'no-hint','']); if(!q.s||!q.s.length)bad.push([lv,seed,'no-steps','']);
+   if(i<25){const texts=[q.q,q.h,...q.s,...(q.e||[]).map(e=>e[1])];['uz','en'].forEach(l=>{KM.lang=l;texts.concat([KM.A.show(q.a)]).forEach(t=>{const s=KM.fmt(t);if(/texerr|undefined|NaN/.test(s))bad.push([lv,seed,'tex',KM.t(t)]);if((KM.t(t).split('~').length-1)%2)bad.push([lv,seed,'odd-tilde',KM.t(t)]);});if(q.m){const s=KM.tex(q.m,true);if(/texerr/.test(s))bad.push([lv,seed,'tex',q.m]);}});}
+  }catch(e){bad.push([lv,seed,'js',String(e)]);}
+  out.push({lv,seed,q:q.q,m:q.m||'',v:q.v||null,a:q.a,h:q.h,s:q.s,e:q.e||[],env:q.env||null,noeq:q.noeq||null});}
+ return JSON.stringify({out,bad,distinct:keys.size});};
+</script>
