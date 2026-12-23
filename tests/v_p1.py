@@ -12,7 +12,7 @@ def pv_digit(q):
     N, d = str(int(q.n[0])), str(int(q.n[1])); assert N.count(d) == 1; return int(d) * 10 ** (len(N) - 1 - N.index(d))
 @v
 def pv_build(q):
-    return sum(int(a) * WORD[b.strip()] for a, b in re.findall(r'~(\d)~ ([a-z ]+)', q.en))
+    return sum(int(a) * WORD[b.strip() if b.strip() in WORD else b.strip() + 's'] for a, b in re.findall(r'~(\d)~ ([a-z ]+)', q.en))
 for g in 'add sub mul_big div order_ops fr_add_same fr_add mix_add fr_mul fr_div dec_add dec_mul dec_div fr_simplify fr_to_dec dec_to_fr'.split(): V[g] = m0
 @v
 def addsub_word(q):

@@ -124,6 +124,7 @@
     const key = (display ? 'D' : 'I') + (uz ? 'u' : 'e') + src;
     if (cache.has(key)) return cache.get(key);
     let html; src = src.replace(/^(cm|m|km)(?=\^\{?[23]\}?(\\text\{[^}]*\})?$)/, '\\mathrm{$1}'); /* o'lchov birligi tik yoziladi */
+    { let k = 0; src = src.replace(/(\\left|\\right)?\|(\s*-)?/g, (m, lr, mn) => (lr || k++ % 2 || !mn ? m : '|{-}')); } /* |-5|: ochuvchi chiziqdan keyingi minus ishora bo'lib yozilsin */
     try { html = window.katex.renderToString(seps(src, uz, true), { displayMode: !!display, throwOnError: true, strict: false }); }
     catch (e) { console.error('TeX', src, e.message); html = `<code class="texerr">${esc(src)}</code>`; }
     if (cache.size > 3000) cache.clear();

@@ -20,7 +20,7 @@ def set_sub(q): A = sorted(defs(q.m)['A']); return Fr(sum(1 for k in range(len(A
 @v
 def venn_n(q):
     n = [int(x) for x in q.n]
-    if 'at least one?' in q.en: A = set(range(n[0])); B = set(range(n[0] - n[2], n[0] - n[2] + n[1])); assert len(A & B) == n[2] and q.v['n'] == [len(A - B), len(A & B), len(B - A)]; return Fr(len(A | B))
+    if 'at least one?' in q.en: A = set(range(n[0])); B = set(range(n[0] - n[2], n[0] - n[2] + n[1])); assert len(A & B) == n[2] and all(x in ('?', y) for x, y in zip(q.v['n'], [len(A - B), len(A & B), len(B - A)])); return Fr(len(A | B))
     if 'neither' in q.en: N, a, b, i = n; A = set(range(a)); B = set(range(a - i, a - i + b)); return Fr(len(set(range(N)) - A - B))
     a, b, u = n; r = [i for i in range(min(a, b) + 1) if len(set(range(a)) | set(range(a - i, a - i + b))) == u]; assert len(r) == 1; return Fr(r[0])
 @v

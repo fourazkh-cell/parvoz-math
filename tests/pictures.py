@@ -50,7 +50,7 @@ def want(g, q):
     if g == 'rect_pa': return close(val, v['w'] * v['h'] if 'area' in t else 2 * (v['w'] + v['h']))
     if g == 'area_tri': return close(val, Q(v['b'] * v['h'], 2))
     if g == 'area_quad': return close(val, v['b'] * v['h'] if f == 'pgram' else Q((v['a'] + v['b']) * v['h'], 2))
-    if g == 'area_L': return N[:4] == ([v['w'], v['h'], v['W'], v['H']]) and close(val, 2 * (v['W'] + v['H']) if 'perimeter' in t else v['W'] * v['H'] - v['w'] * v['h'])
+    if g == 'area_L': return N[:4] == ([v['W'], v['H'], v['w'], v['h']]) and close(val, 2 * (v['W'] + v['H']) if 'perimeter' in t else v['W'] * v['H'] - v['w'] * v['h'])
     if g == 'circ':
         r = v['r']; d = 2 * r if v['dia'] else r; return N[0] == d and ('diameter' in t) == bool(v['dia']) and close(val, sp.pi * r * r if 'area' in t else 2 * sp.pi * r)
     if g == 'vol_box': a1, b1, c1 = v['a'], v['b'], v['c']; return close(val, 2 * (a1 * b1 + b1 * c1 + a1 * c1) if 'surface' in t else a1 * b1 * c1)

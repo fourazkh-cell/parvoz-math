@@ -43,7 +43,7 @@ def area_tri(q): a, b = N(q); return 2 * a / b if q.lv == 3 else a * b / 2
 def area_quad(q): n = N(q); return n[0] * n[1] if len(n) == 2 else (n[0] + n[1]) / 2 * n[2]
 @v
 def area_L(q):
-    w, h, W, H = N(q); return 2 * (W + H) if 'perimeter' in q.en else W * H - w * h
+    W, H, w, h = N(q); return 2 * (W + H) if 'perimeter' in q.en else W * H - w * h
 @v
 def circ(q): r = float(N(q)[0]) / (2 if 'diameter' in q.en else 1); return PI * r * r if 'area' in q.en else 2 * PI * r
 @v

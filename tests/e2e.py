@@ -24,6 +24,7 @@ class T:
         if SHOTS: s.p.wait_for_timeout(350); s.p.screenshot(path=str(SHOTS / f'{s.n}_{n}.png'))
     def fits(s, where):
         o = s.js("document.documentElement.scrollWidth-innerWidth"); s.ok(o <= 0, f'{where}: gorizontal chiqib ketgan {o}px')
+        w = s.js("""(()=>{const sc=(e)=>{for(;e&&e.id!=='app';e=e.parentElement){const o=getComputedStyle(e).overflowX;if(o!=='visible')return true}return false};return [...document.querySelectorAll('#app *')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&(r.right>innerWidth+2||r.left<-2)&&!e.closest('svg')&&getComputedStyle(e).position!=='absolute'&&!sc(e.parentElement)}).slice(0,3).map(e=>e.tagName+'.'+String(e.className).slice(0,40))})()"""); s.ok(not w, f'{where}: ekrandan chiqqan element {w}')
     def q(s): return s.js("(()=>{const q=KM.card.q;return {id:q.id,seed:q.seed,lv:q.lv,t:q.a.t,sol:KM.solve(q),n:q.a.opts?q.a.opts.length:0,bn:q.a.n||0,d:q.a.d||0}})()")
     def wrongv(s):  # shu savolga aniq noto'g'ri, lekin tushunarli javob
         return s.js('''()=>{const q=KM.card.q;if(!['num','expr','multi','choice','ineq'].includes(q.a.t))return null;const c=q.a.t==='choice'?q.a.opts.map((_,i)=>i):q.a.t==='multi'?null:['977','-353','1234','x+977','977x^3'];if(!c)return q.a.parts.map(()=> '977');for(const v of c){const r=KM.check(q,q.a.t==='ineq'?['<',v]:v);if(!r.ok&&!r.soft)return v}return null}''')

@@ -131,7 +131,7 @@ def truth(o):
 def log_conv(q): assert truth(q.m); return truth
 @v
 def log_cs(q):
-    N = int(q.n[0]); k = 0
+    N = int(max(q.n)); k = 0
     while N > 1: assert N % 2 == 0; N //= 2; k += 1
     return Fr(k)
 @v
