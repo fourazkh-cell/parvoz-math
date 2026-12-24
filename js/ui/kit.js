@@ -37,6 +37,8 @@
     const root = app(); const host = document.createElement('main'); host.id = 'main'; host.tabIndex = -1; const p = R[k](a.slice(1), host, !!keep) || {}; if (p.redirect) { cur = null; U.go(p.redirect); return; } cur = p; p.k = k; root.innerHTML = chrome(p, k); root.append(host); document.body.classList.toggle('tabbed', !p.bare); document.title = (p.title ? KM.tt(p.title) + ' · ' : '') + 'PARVOZ'; if (p.mount) p.mount(); if (!keep) { scrollTo(0, 0); if (!host.contains(document.activeElement)) host.focus({ preventScroll: true }); }
   };
   U.cur = () => cur;
+  /* uzun ro'yxat: ko'rinadigan qismi darhol, qolgani oz-ozdan (sahifa qotmaydi). Qaytgan funksiya qolganini birdan chiqaradi */
+  U.chunk = (list, put, first, host) => { let i = 0; const some = (n, ms) => { const t = performance.now(); while (i < list.length && n-- > 0 && performance.now() - t < ms) put(list[i++]); }; some(first, 1e9); const next = () => { if (i >= list.length || !host.isConnected) return; some(1e9, 6); setTimeout(next, 12); }; setTimeout(next, 60); return () => some(1e9, 1e9); };
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-a]'); if (!b) return; if (b.dataset.a === 'lang') U.setLang(KM.lang === 'uz' ? 'en' : 'uz'); else if (b.dataset.a === 'sound') { KM.S.set.sound = !KM.S.set.sound; KM.save(); KM.$$('[data-a=sound]').forEach((x) => { x.innerHTML = U.i(KM.S.set.sound ? 'son' : 'soff'); x.setAttribute('aria-pressed', KM.S.set.sound); }); KM.au('ok'); } });
   document.addEventListener('keydown', (e) => { if (e.ctrlKey || e.metaKey || e.altKey || U.open) return; if (cur && cur.key) cur.key(e); });
 })();

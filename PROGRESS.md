@@ -12,6 +12,7 @@ Belgilar: [x] tayyor va tekshirilgan, [~] boshlangan, [ ] qolgan. Davom ettirish
 - [x] Hamma matn yangi ko'z bilan qayta o'qildi; ikki til to'liqligi: tests/lang.py
 - [x] Yakuniy to'liq tekshiruv: 260 generator x 1050 misol, 0 xato; README
 - [x] Klaviatura, tinch rejim, tezlik: tests/extra.py
+- [x] Tezlik: bosh sahifa qatlamlarga bo'lindi, sayyora va uzun ro'yxatlar bo'lib-bo'lib chiziladi, raketa matn ustiga chiqmaydi
 - [x] GitHub Pages havolasida sinov (dars, boss, zaxira, simulyator, telefon, internetsiz ochilish, ZIP nusxa)
 
 Hamma reja bajarildi. Tekshirilmagani: iPhone va Safari, Firefox (sinovlar Google Chrome'da o'tgan).

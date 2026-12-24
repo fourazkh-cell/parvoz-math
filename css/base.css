@@ -69,7 +69,7 @@ main { position: relative; } main:focus { outline: none; }
 .toast { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%); z-index: 90; background: #061019; color: #eaf2f7; border: 1.5px solid #3b5a6f; padding: 12px 18px; border-radius: 12px; font-weight: 600; width: max-content; max-width: min(92vw, 520px); box-shadow: 0 14px 40px #0008; animation: up .25s ease-out; }
 .modal { position: fixed; inset: 0; z-index: 80; background: #030a11c9; display: grid; place-items: center; padding: 16px; overflow: auto; animation: fade .18s; } .modal > div { background: var(--card); color: var(--fg); border-radius: 18px; padding: 28px; width: min(520px, 100%); animation: up .25s cubic-bezier(.2, .9, .3, 1.1); } .modal h2 { margin-bottom: 10px; } .modal .acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
 @keyframes up { from { opacity: 0; translate: 0 16px; } } @keyframes fade { from { opacity: 0; } } @keyframes pop { 0% { scale: .6; opacity: 0; } 70% { scale: 1.06; } }
-#fx { position: fixed; inset: 0; pointer-events: none; z-index: 95; width: 100vw; height: 100vh; }
+.fx { position: fixed; pointer-events: none; z-index: 95; }
 @media (max-width: 860px) {
   .nav { display: none; } :root { --head: 56px; } .brand { font-size: 17px; margin-right: auto; }
   body.tabbed { padding-bottom: calc(62px + env(safe-area-inset-bottom)); }
