@@ -54,6 +54,6 @@
     ['g4', L('De Morgan qonunlari', "De Morgan's laws"), T`\neg(P \wedge Q) = \neg P \vee \neg Q, \quad \neg(P \vee Q) = \neg P \wedge \neg Q`, L("Inkor ichkariga kirsa, \"va\" bilan \"yoki\" almashadi.", 'Pushing "not" inside swaps "and" with "or".')],
     ['g5', L('Ikkilik sanoq', 'Binary'), T`\mathtt{1101}_2 = 8 + 4 + 0 + 1 = 13`, L("Xonalar: 1, 2, 4, 8, 16, …", 'Places: 1, 2, 4, 8, 16, …')],
     ['g5', L('n bitda nechta son', 'Values in n bits'), T`2^n`, L("8 bit: 256 xil qiymat, 0 dan 255 gacha.", '8 bits: 256 values, 0 to 255.')],
-    ['g8', L('Qoldiq bilan ishlash', 'Working with remainders'), T`(a + b) \bmod m = \big((a \bmod m) + (b \bmod m)\big) \bmod m`, L('Soat, hafta kunlari va kodda % amali.', 'Clocks, weekdays and the % operator in code.')],
+    ['g8', L('Qoldiq bilan ishlash', 'Working with remainders'), T`a \bmod m = r_1 \quad b \bmod m = r_2 \quad (a + b) \bmod m = (r_1 + r_2) \bmod m`, L('Soat, hafta kunlari va kodda % amali.', 'Clocks, weekdays and the % operator in code.')],
   ];
 })();
